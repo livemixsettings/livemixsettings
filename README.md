@@ -20,6 +20,20 @@ Live Mix Settings is built and run by a solo creator under **Rock The Boat Studi
 
 The live site has **45 console cards** across X32/M32, XR18 and Avantis. Google Search Console recorded its first impressions on **Nov 3, 2026**, followed by **94 clicks and 3,294 impressions in the 28 days to Dec 4, 2026**.
 
+## The bot team
+
+The site isn't run by one do-everything chatbot. It's a small team of Grok bots, each with one job, that hand work to each other:
+
+| Bot | Job |
+| --- | --- |
+| **CEO bot** | Runs the business side: sets priorities, plans what gets built next, and handles regular site changes. |
+| **Live Sound Engineer bot** | Handles every technical change: drafts and updates console cards and guides, and works on the generator code. |
+| **Technical reviewer bot** | Checks mix values against the console makers' manuals before a card is marked reviewed. |
+| **SEO bot** | Turns Search Console data into keyword ideas, page titles, meta descriptions, and briefs for new cards. |
+| **Social bot** | Plans and schedules Instagram posts through Buffer that point back to specific cards. |
+
+The creator directs the team and approves anything that goes public. Splitting the work this way keeps each bot focused, makes its output easy to check, and lets one bot's result become the next bot's input.
+
 ## Agent workflow
 
 ```mermaid
@@ -30,7 +44,11 @@ flowchart LR
     B --> C[Cloudflare Pages<br/>livemixsettings.com]
     C --> S[Social bot<br/>schedules Instagram posts via Buffer]
     C --> G[Google Search Console<br/>search performance]
-    G -- what to write next --> E
+    G --> O[SEO bot<br/>keywords, titles, briefs]
+    O -- what to write next --> E
+    X[CEO bot<br/>plans the work] -.-> E
+    X -.-> O
+    X -.-> S
 ```
 
 1. **Draft.** An engineering bot drafts and updates card and guide content from common practice and the console makers' manuals, into the JSON and Markdown files in `data/`.
@@ -38,7 +56,7 @@ flowchart LR
 3. **Build.** `build.py` turns the data into static pages: card pages, console hubs, guide pages, the sitemap, robots.txt, SEO tags, and JSON-LD.
 4. **Deploy.** The generated `site/` folder is deployed to Cloudflare Pages.
 5. **Social.** A social bot plans and schedules posts for the [@livemixsettings Instagram](https://www.instagram.com/livemixsettings/) through Buffer. The posts point back to specific cards.
-6. **Feedback.** Search Console shows which searches and pages get impressions and clicks, which informs what to write next.
+6. **SEO.** An SEO bot reads Search Console data (which searches and pages get impressions and clicks), finds keyword gaps, tunes titles and descriptions, and writes briefs for the next cards to create.
 7. **Affiliate links.** Gear links are managed centrally in the `data/*links*.json` tables and rendered with a paid-link label. The affiliate IDs (Awin, zZounds) and the form endpoints (Formspree, Kit) have been removed from this repository. Fill in your own in `build.py` to turn them on.
 
 ## What's in this repo
