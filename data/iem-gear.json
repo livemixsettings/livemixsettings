@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "EXAMPLE PLACEHOLDER IEM gear list"
+  },
+  "categories": [
+    {
+      "id": "earphones",
+      "label": "Earphones (universal fit)",
+      "tiers": [
+        "budget",
+        "mid",
+        "pro"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "example-iem",
+      "name": "Example IEM",
+      "brand": "Example Brand",
+      "category": "earphones",
+      "tier": "budget",
+      "keySpecs": {
+        "drivers": "EXAMPLE PLACEHOLDER"
+      },
+      "whyItFits": "EXAMPLE PLACEHOLDER.",
+      "officialUrl": "https://example.com/",
+      "status": "current",
+      "affiliateUrl": "",
+      "affiliateProgram": ""
+    }
+  ]
+}

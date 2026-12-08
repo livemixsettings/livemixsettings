@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "x32",
+    "name": "Behringer X32 / Midas M32",
+    "short": "X32 / M32",
+    "status": "active",
+    "where": {
+      "hpf": "EXAMPLE PLACEHOLDER: where the HPF control lives on this console (not included).",
+      "gate": "EXAMPLE PLACEHOLDER: where the gate controls live (not included).",
+      "eq": "EXAMPLE PLACEHOLDER: where the EQ controls live (not included).",
+      "comp": "EXAMPLE PLACEHOLDER: where the compressor controls live (not included).",
+      "fx": "EXAMPLE PLACEHOLDER: where the FX sends live (not included)."
+    },
+    "cites": [
+      "example-manual"
+    ]
+  },
+  {
+    "slug": "xr18",
+    "name": "Behringer XR18 / X AIR",
+    "short": "XR18 / X AIR",
+    "status": "active",
+    "where": {
+      "hpf": "EXAMPLE PLACEHOLDER",
+      "gate": "EXAMPLE PLACEHOLDER",
+      "eq": "EXAMPLE PLACEHOLDER",
+      "comp": "EXAMPLE PLACEHOLDER",
+      "fx": "EXAMPLE PLACEHOLDER"
+    },
+    "cites": []
+  },
+  {
+    "slug": "avantis",
+    "name": "Allen & Heath Avantis / Avantis Solo",
+    "short": "Avantis",
+    "status": "active",
+    "where": {
+      "hpf": "EXAMPLE PLACEHOLDER",
+      "gate": "EXAMPLE PLACEHOLDER",
+      "eq": "EXAMPLE PLACEHOLDER",
+      "comp": "EXAMPLE PLACEHOLDER",
+      "fx": "EXAMPLE PLACEHOLDER"
+    },
+    "cites": []
+  },
+  {
+    "slug": "wing",
+    "name": "Behringer WING",
+    "short": "WING",
+    "status": "coming-soon"
+  },
+  {
+    "slug": "cq-18t",
+    "name": "Allen & Heath CQ-18T",
+    "short": "CQ-18T",
+    "status": "coming-soon"
+  },
+  {
+    "slug": "sq",
+    "name": "Allen & Heath SQ",
+    "short": "SQ",
+    "status": "coming-soon"
+  },
+  {
+    "slug": "yamaha-tf-dm3",
+    "name": "Yamaha TF / DM3",
+    "short": "Yamaha TF / DM3",
+    "status": "coming-soon"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "mixer": "x32",
+  "source": "example-source",
+  "status": "example placeholder",
+  "reviewed": false,
+  "_placeholder": "EXAMPLE PLACEHOLDER card (x32 + example-source). Real console cards are not included in this repository.",
+  "notes": "EXAMPLE PLACEHOLDER console-specific note.",
+  "overrides": {
+    "hpf": {
+      "freq": "120 Hz (console override example)"
+    }
+  },
+  "skillLevel": "beginner",
+  "goingFurther": [
+    {
+      "tip": "EXAMPLE PLACEHOLDER tip",
+      "skillLevel": "intermediate",
+      "why": "EXAMPLE PLACEHOLDER reason.",
+      "onConsole": "EXAMPLE PLACEHOLDER console steps.",
+      "cites": [
+        "example-manual"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "A",
+      "label": "Mode A (example)",
+      "useWhen": "EXAMPLE PLACEHOLDER.",
+      "overrides": {
+        "gate": {
+          "use": "No"
+        }
+      },
+      "where": {
+        "hpf": "EXAMPLE PLACEHOLDER"
+      }
+    },
+    {
+      "id": "B",
+      "label": "Mode B (example)",
+      "useWhen": "EXAMPLE PLACEHOLDER.",
+      "overrides": {
+        "gate": {
+          "use": "Optional"
+        }
+      }
+    }
+  ],
+  "whichMode": "Pick a mode (example).",
+  "defaultMode": "A"
+}

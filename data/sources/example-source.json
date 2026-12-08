@@ -1,0 +1,58 @@
+{
+  "slug": "example-source",
+  "name": "Example Source",
+  "group": "Examples",
+  "_placeholder": "EXAMPLE PLACEHOLDER source. Real per-source settings are not included in this repository.",
+  "hpf": {
+    "freq": "100 Hz (example)",
+    "why": "EXAMPLE PLACEHOLDER reason."
+  },
+  "gate": {
+    "use": "Optional",
+    "threshold": "Example",
+    "attack": "Example",
+    "hold": "Example",
+    "release": "Example",
+    "range": "Example",
+    "threshold_db": -30,
+    "threshold_example": true,
+    "range_db": 15,
+    "why": "EXAMPLE PLACEHOLDER reason."
+  },
+  "eq": [
+    {
+      "freq": "200 Hz (example)",
+      "gain": "+1 dB (example)",
+      "q": "Wide",
+      "why": "EXAMPLE PLACEHOLDER reason."
+    },
+    {
+      "freq": "2 kHz (example)",
+      "gain": "-1 dB (example)",
+      "q": "Medium",
+      "why": "EXAMPLE PLACEHOLDER reason."
+    }
+  ],
+  "comp": {
+    "ratio": "2:1 (example)",
+    "attack": "10 ms (example)",
+    "release": "100 ms (example)",
+    "gr": "3 dB (example)",
+    "why": "EXAMPLE PLACEHOLDER reason."
+  },
+  "fx": {
+    "send": "Example",
+    "why": "EXAMPLE PLACEHOLDER reason.",
+    "send_db": null
+  },
+  "listen": "EXAMPLE PLACEHOLDER: what to listen for.",
+  "gear": [
+    {
+      "name": "Example Mic",
+      "type": "Example type"
+    }
+  ],
+  "cites": [
+    "example-manual"
+  ]
+}

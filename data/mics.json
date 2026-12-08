@@ -1,0 +1,21 @@
+{
+  "_placeholder": "EXAMPLE PLACEHOLDER. The microphone library data is not included in this repository.",
+  "count": 1,
+  "mics": [
+    {
+      "name": "Example Mic",
+      "maker": "Example Maker",
+      "type": "Dynamic",
+      "pattern": "Cardioid",
+      "usage": [
+        "vocals"
+      ],
+      "keySpecs": "EXAMPLE PLACEHOLDER specs.",
+      "range": "EXAMPLE",
+      "sensitivity": "EXAMPLE",
+      "maxSpl": "EXAMPLE",
+      "phantom": "EXAMPLE",
+      "price": null
+    }
+  ]
+}

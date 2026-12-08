@@ -1,0 +1,8 @@
+{
+  "_comment": "Central gear link table. officialUrl = maker's product page. affiliateUrl/affiliateProgram stay empty until filled in.",
+  "Example Mic": {
+    "officialUrl": "https://example.com/",
+    "affiliateUrl": "",
+    "affiliateProgram": ""
+  }
+}
