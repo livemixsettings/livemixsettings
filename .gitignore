@@ -1,0 +1,10 @@
+site/
+__pycache__/
+*.bak*
+.env
+node_modules/
+
+
+
+
+
