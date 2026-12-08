@@ -1,18 +1,58 @@
-# Live Mix Settings: site code and workflow
+<div align="center">
+
+# Live Mix Settings
+
+**Starting-point mix settings for the console in front of you: a live sound reference built and run with Grok Bot agents.**
+
+[![build](https://github.com/livemixsettings/livemixsettings/actions/workflows/build.yml/badge.svg)](https://github.com/livemixsettings/livemixsettings/actions/workflows/build.yml)
+![Built with Grok](https://img.shields.io/badge/Built%20with-Grok-000000)
+[![Website](https://img.shields.io/badge/website-livemixsettings.com-1f6feb)](https://livemixsettings.com)
+
+[![Live Mix Settings homepage](docs/screenshot.png)](https://livemixsettings.com)
+
+</div>
 
 [Live Mix Settings](https://livemixsettings.com) is a free reference of starting-point mix settings for live sound engineers, organized by console. The live consoles are **Behringer X32 / Midas M32**, **Behringer XR18 / X AIR**, and **Allen & Heath Avantis**. Each console card covers the HPF (low cut), gate, EQ, compression, and FX for one source (kick, snare, vocals, and so on), explains the reasoning behind each value, and shows where the controls are on that console. The site also has a microphone library, in-ear monitor guides, line-check checklists, an FAQ, and a glossary.
 
-> **The content is not included.** The console setting cards, the microphone and in-ear monitor data, and the guide text (mic, wedge placement, worn-mic fitting, IEM, and line check) have been removed from this repository. In their place are a few clearly marked **EXAMPLE PLACEHOLDER** entries that show the data structure. The code, templates, and build setup are included as-is.
+## About this project
 
-## Stack
+Live Mix Settings is built and run by a solo creator under **Rock The Boat Studio**, entirely with AI agents built with **Grok Bot**. The agents draft and update the console cards, review them, build and deploy the static site, and plan the Instagram posts, all under the creator's direction.
+
+The live site has **45 console cards** across X32/M32, XR18 and Avantis. Google Search Console recorded its first impressions on **Nov 3, 2026**, followed by **94 clicks and 3,294 impressions in the 28 days to Dec 4, 2026**.
+
+## Agent workflow
+
+```mermaid
+flowchart LR
+    M[Manufacturer manuals] --> E[Engineering bot<br/>drafts and updates console cards]
+    E --> R[Technical reviewer bot<br/>checks the mix values]
+    R --> B[build.py<br/>generates the static site]
+    B --> C[Cloudflare Pages<br/>livemixsettings.com]
+    C --> S[Social bot<br/>schedules Instagram posts via Buffer]
+    C --> G[Google Search Console<br/>search performance]
+    G -- what to write next --> E
+```
+
+1. **Draft.** An engineering bot drafts and updates card and guide content from common practice and the console makers' manuals, into the JSON and Markdown files in `data/`.
+2. **Review.** A technical reviewer bot checks the mix values before a card is marked reviewed.
+3. **Build.** `build.py` turns the data into static pages: card pages, console hubs, guide pages, the sitemap, robots.txt, SEO tags, and JSON-LD.
+4. **Deploy.** The generated `site/` folder is deployed to Cloudflare Pages.
+5. **Social.** A social bot plans and schedules posts for the [@livemixsettings Instagram](https://www.instagram.com/livemixsettings/) through Buffer. The posts point back to specific cards.
+6. **Feedback.** Search Console shows which searches and pages get impressions and clicks, which informs what to write next.
+7. **Affiliate links.** Gear links are managed centrally in the `data/*links*.json` tables and rendered with a paid-link label. The affiliate IDs (Awin, zZounds) and the form endpoints (Formspree, Kit) have been removed from this repository. Fill in your own in `build.py` to turn them on.
+
+## What's in this repo
+
+**Stack**
 
 - **Static site generator:** plain Python 3 with no dependencies (`build.py` plus the `*viz.py` helpers).
 - **Illustrations:** inline SVG graphs drawn at build time for the EQ curve (`eqviz.py`), HPF (`hpfviz.py`), gate (`gateviz.py`), compressor (`compviz.py`), and FX sends (`fxviz.py`).
 - **Markdown:** a small built-in Markdown renderer (`mdlite.py`) for the guide and content pages.
 - **Front end:** static HTML, CSS (`static/style.css`), and a little vanilla JavaScript (`static/app.js`) for search, filters, and the card mode tabs.
 - **Hosting:** Cloudflare Pages (the build writes `_headers` and `_redirects`).
+- **CI:** a GitHub Actions workflow (`.github/workflows/build.yml`) rebuilds the site on every push and pull request.
 
-## Layout
+**Layout**
 
 ```
 build.py            generator: reads data/, writes site/
@@ -31,27 +71,21 @@ data/
   gear-links.json, reverb-links.json, zzounds-items.json   gear link tables for the affiliate link renderer
   guides/*.svg      diagram assets for the guide pages
 static/             CSS, JS, logo, favicons, share image
+docs/               screenshot used in this README
 ```
 
-## Build
+## Run it locally
 
 ```
 python3 build.py                      # regenerates ./site
 python3 -m http.server 8000 -d site   # preview at http://localhost:8000
 ```
 
-To deploy, upload `./site` to Cloudflare Pages.
+No packages to install; the generator uses only the Python 3 standard library. To deploy, upload `./site` to Cloudflare Pages.
 
-## Content pipeline and workflow
+## Content not included
 
-The site is built and run with AI agents built with **Grok Bot**, working under the owner's direction:
-
-1. **Draft.** The agents research and draft card and guide content (from common practice and the console makers' manuals) into the JSON and Markdown files in `data/`.
-2. **Review.** The owner reviews each card and checks it against real gigs before it is marked reviewed.
-3. **Build.** `build.py` turns the data into static pages: card pages, console hubs, guide pages, the sitemap, robots.txt, SEO tags, and JSON-LD.
-4. **Deploy.** The generated `site/` folder is deployed to Cloudflare Pages.
-5. **Social.** The agents plan and schedule posts for the [@livemixsettings Instagram](https://www.instagram.com/livemixsettings/) that point back to specific cards.
-6. **Affiliate links.** Gear links are managed centrally in the `data/*links*.json` tables and rendered with a paid-link label. The affiliate IDs (Awin, zZounds) and the form endpoints (Formspree, Kit) have been removed from this repository. Fill in your own in `build.py` to turn them on.
+> The console setting cards, the microphone and in-ear monitor data, and the guide text (mic, wedge placement, worn-mic fitting, IEM, and line check) have been removed from this repository. In their place are a few clearly marked **EXAMPLE PLACEHOLDER** entries that show the data structure. The code, templates, and build setup are included as-is.
 
 ## License
 
